@@ -1,0 +1,29 @@
+package visao;
+
+import modelo.Memoria;
+import modelo.MemoriaObservador;
+
+import javax.swing.*;
+import java.awt.*;
+
+// JPanel -> container
+public class Display extends JPanel implements MemoriaObservador {
+
+    private final JLabel label;
+    public Display (){
+        Memoria.getInstancia().addObservador(this);
+
+        setBackground(new Color(46, 49, 50));
+        label = new JLabel(Memoria.getInstancia().getTextoAtual());
+        label.setForeground(Color.WHITE);
+        label.setFont(new Font("courier", Font.PLAIN, 30));
+        setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 20));
+
+        add(label);
+    }
+
+    public void valorAlterado(String novoValor){
+        label.setText(novoValor);
+    }
+
+}
